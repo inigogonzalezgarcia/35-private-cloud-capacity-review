@@ -92,7 +92,7 @@ foreach ($vc in $VCenter) {
             $clusters.Add([pscustomobject] @{
                 'Cluster' = $c.Name; 'Site' = (Get-Datacenter -Cluster $c).Name; 'Platform' = "vSphere $($server.Version)"
                 'Failover hosts' = $c.HAFailoverLevel
-                'HA policy' = if ($c.HAAdmissionControlEnabled -and $policy) { $policy.GetType().Name -replace 'Cluster|AdmissionControlPolicy', '' } else { 'disabled' }
+                'HA policy' = if ($c.HAAdmissionControlEnabled -and $policy) { ($policy.GetType().Name -replace 'Cluster|AdmissionControlPolicy', '') } else { 'disabled' }
             })
             foreach ($h in Get-VMHost -Location $c) {
                 $inv = $support[$h.Name]
